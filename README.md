@@ -30,5 +30,5 @@ A plain static site. There's no build step and nothing to install. Upload the fi
 
 ## Good to know
 
-- The page shows your email address publicly, in the intro and in Business inquiries. Your phone number isn't on the page or in the CV.
+- The page shows your email address publicly, in the intro and in Contact me. Your phone number isn't on the page or in the CV.
 - To update the site later, change the claude.ai version first. Then ask Claude to rebuild this bundle and upload the new files over the old ones.
