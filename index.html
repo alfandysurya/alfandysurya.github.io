@@ -660,6 +660,11 @@ footer .to-top:hover, footer .to-top:focus-visible { color: var(--accent); backg
 /* v47 highlight cards removed: centre the text beside the chart */
 @media (min-width: 861px) { .feature .ftxt { align-content: center; } }
 .intro h1 { text-wrap: pretty; }
+/* v52: iOS Safari's floating toolbar shows content behind it, so fill the full (large) viewport and keep the cue above the toolbar */
+@supports (height: 100lvh) {
+  .intro-wrap { min-height: 100lvh; }
+  .scroll-cue { bottom: calc(28px + env(safe-area-inset-bottom, 0px) + (100lvh - 100svh)); }
+}
 </style>
 </head>
 <body>
