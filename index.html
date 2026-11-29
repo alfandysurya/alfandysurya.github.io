@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.removeAttribute('media');m.content=t==='dark'?'#0f1420':'#ffffff'})}}catch(e){}</script>
 <style>
 /* Layout: quiet single column, 1120px cap. Intro over an ASCII field, Smart Voucher feature chart, work rail, experience, education, skills, projects rail, inquiries. Header appears after the intro. */
 :root {
@@ -665,6 +665,7 @@ footer .to-top:hover, footer .to-top:focus-visible { color: var(--accent); backg
   .intro-wrap { min-height: 100lvh; }
   .scroll-cue { bottom: calc(28px + env(safe-area-inset-bottom, 0px) + (100lvh - 100svh)); }
 }
+html { background: var(--bg); }
 </style>
 </head>
 <body>
@@ -993,7 +994,14 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   function current() { var a = root.getAttribute('data-theme'); if (a) return a; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   function flip() { var n = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem(KEY, n); } catch (e) {} window.dispatchEvent(new Event('themechange')); }
   var btns = ['theme-btn-hdr', 'theme-btn-intro'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-  function sync() { var d = current() === 'dark'; btns.forEach(function (b) { b.setAttribute('aria-checked', d ? 'true' : 'false'); }); }
+  /* keep the browser's own bars (Safari status bar, Android address bar) in the chosen theme, not just the device theme */
+  function bar(d) {
+    root.style.colorScheme = d ? 'dark' : 'light';
+    var c = d ? '#0f1420' : '#ffffff', ms = document.querySelectorAll('meta[name="theme-color"]');
+    if (!ms.length) return;
+    for (var i = 0; i < ms.length; i++) { ms[i].removeAttribute('media'); ms[i].setAttribute('content', c); }
+  }
+  function sync() { var d = current() === 'dark'; bar(d); btns.forEach(function (b) { b.setAttribute('aria-checked', d ? 'true' : 'false'); }); }
   btns.forEach(function (b) { b.addEventListener('click', function () { flip(); sync(); }); });
   if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
   sync();
