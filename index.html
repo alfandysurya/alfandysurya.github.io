@@ -690,16 +690,19 @@ html { background: var(--bg); }
 .proj-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
 .proj-head .proj-title { display: grid; gap: 8px; min-width: 0; }
 .proj-bg { display: block; flex: none; width: 112px; height: 80px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); pointer-events: none; }
-/* phones: the thumbnail becomes a banner on top, so the repo name and title get the full card width */
+/* phones: a compact card. Repo name on top, title beside a small thumbnail, no bullet list */
 @media (max-width: 560px) {
-  .rail.prail > .proj { padding: 20px; gap: 12px; }
-  .proj-head { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
-  .proj-bg { width: 100%; height: 112px; }
-  .proj .ph { align-items: flex-start; font-size: 13.5px; overflow-wrap: anywhere; }
-  .proj .ph svg { margin-top: 1px; }
-  .proj h3 { font-size: 19px; }
-  .rail.prail > .proj > .foot { padding-top: 4px; }
+  .rail.prail > .proj { padding: 18px; gap: 10px; }
+  .proj-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ph ph" "h3 bg"; align-items: center; column-gap: 12px; row-gap: 8px; }
+  .proj-head .proj-title { display: contents; }
+  .proj-head .ph { grid-area: ph; font-size: 13.5px; overflow-wrap: anywhere; }
+  .proj-head h3 { grid-area: h3; font-size: 18px; }
+  .proj-bg { grid-area: bg; width: 72px; height: 52px; }
+  .proj p { font-size: 15px; }
+  .proj ul.pts { display: none; }
+  .rail.prail > .proj > .foot { padding-top: 4px; gap: 14px; }
 }
+
 .proj ul.pts li::before { width: 5px; height: 5px; border-radius: 50%; top: calc(.8em - 2.5px); background: var(--accent-2); }
 </style>
 </head>
