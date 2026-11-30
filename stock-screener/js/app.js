@@ -1,4 +1,4 @@
-import { GROUPS, runScan } from './scan.js?v=4';
+import { GROUPS, runScan } from './scan.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -194,6 +194,16 @@ const spyNav = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 ['scanner', 'ranking', 'method', 'results'].forEach((id) => spyNav.observe(document.getElementById(id)));
+
+// ------------------------------------------------------------------ phone menu (same as the portfolio)
+{
+  const hdr = document.querySelector('header.top'), btn = document.getElementById('menu-btn');
+  const set = (open) => { hdr.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  btn.addEventListener('click', () => set(!hdr.classList.contains('open')));
+  document.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width: 721px)').addEventListener?.('change', (e) => { if (e.matches) set(false); });
+}
 
 // ------------------------------------------------------------------ start
 try {
