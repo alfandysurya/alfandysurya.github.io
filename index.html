@@ -1066,7 +1066,8 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   function setActive() {
     var y = window.innerHeight * 0.35, cur = null;
     targets.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = s.id; });
-    if (!cur && (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) cur = 'inquiries';
+    /* at the very bottom the short Contact section can't reach the marker line, so it wins there */
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) cur = 'inquiries';
     links.forEach(function (a) { var on = a.getAttribute('href') === '#' + cur; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   function hdrSpace() { return (parseFloat(getComputedStyle(hdr).top) || 0) + hdr.offsetHeight + 20; }
@@ -1324,8 +1325,6 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   }
   readTheme();
   new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  if (matchMedia('(prefers-color-scheme: dark)').addEventListener) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
-
   function rand(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function cubic(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
 
@@ -1520,9 +1519,12 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
     raf = any && !reduce.matches && !document.hidden ? requestAnimationFrame(frame) : 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  /* redraw once with the new colours; cancel the pending frame first so loops never stack */
+  function repaint() { readTheme(); if (raf) cancelAnimationFrame(raf); raf = 0; kick(); }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { items.forEach(function (it) { if (it.card === e.target) it.vis = e.isIntersecting; }); }); kick(); });
   items.forEach(function (it) { io.observe(it.card); });
-  new MutationObserver(function () { setTimeout(function () { raf = 0; kick(); }, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(function () { setTimeout(repaint, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', repaint);
   document.addEventListener('visibilitychange', kick);
   window.addEventListener('resize', kick);
   if (reduce.addEventListener) reduce.addEventListener('change', kick);
