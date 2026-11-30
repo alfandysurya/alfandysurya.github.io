@@ -686,6 +686,16 @@ html { background: var(--bg); }
 .proj .tag { display: inline-flex; align-items: center; gap: 6px; }
 .proj .tag svg.ti { width: 13px; height: 13px; flex: none; fill: currentColor; color: var(--ink-2); }
 .proj .tag svg.ti.line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* faint animated backdrop in each project card */
+:root { --viz-hi: #e0a13a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --viz-hi: #f0b85a; } }
+:root[data-theme="dark"] { --viz-hi: #f0b85a; }
+.rail.prail > .proj { position: relative; overflow: hidden; isolation: isolate; }
+.rail.prail > .proj > :not(.proj-bg) { position: relative; z-index: 1; }
+.proj-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .32;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 72%); mask-image: linear-gradient(90deg, transparent 18%, #000 72%); }
+:root[data-theme="dark"] .proj-bg { opacity: .38; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .proj-bg { opacity: .38; } }
 </style>
 </head>
 <body>
@@ -940,7 +950,7 @@ html { background: var(--bg); }
     <div class="wrap">
       <div class="sec-head"><h2>Personal projects</h2><div class="form-row"><a href="https://github.com/alfandysurya" target="_blank" rel="noopener">github.com/alfandysurya</a></div></div>
       <div class="rail-shell"><button class="arrow side left" id="proj-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rail prail" id="prail" tabindex="0" aria-label="Personal projects, scroll sideways">
-        <article class="proj">
+        <article class="proj" data-bg="cnn">
           <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / digit-machine-explainer</div>
           <h3>Inside the Digit Machine</h3>
           <p>Draw a digit and watch a small convolutional network read it, step by step, with every number computed live in the browser.</p>
@@ -952,7 +962,7 @@ html { background: var(--bg); }
           <div class="foot"><div class="tags"><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/></svg>PyTorch</span><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</span><span class="tag"><svg class="ti line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="6" width="5" height="5" rx="1"/><rect x="13" y="14" width="5" height="5" rx="1"/><path d="M11 7h2M11 9l2 7.5"/><circle cx="21" cy="12" r="1"/></svg>CNN</span><span class="tag"><svg class="ti line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14l3-3 3 3 4-5"/></svg>Canvas</span></div>
             <span class="proj-btns"><a class="btn" href="https://alfandysurya.github.io/digit-machine-explainer/">Try it live <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="https://github.com/alfandysurya/digit-machine-explainer" target="_blank" rel="noopener">View repo</a></span></div>
         </article>
-        <article class="proj">
+        <article class="proj" data-bg="chart">
           <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / finaci-trading-bot</div>
           <h3>Paper-first stock trading assistant</h3>
           <p>A Python tool that scores US stocks and proposes monthly trades for a person to review. It never places orders itself.</p>
@@ -964,7 +974,7 @@ html { background: var(--bg); }
           <div class="foot"><div class="tags"><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>Python</span><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"/></svg>pandas</span><span class="tag"><svg class="ti line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg>Backtesting</span><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg>GitHub Actions</span></div>
             <span class="proj-btns"><a class="btn ghost" href="https://github.com/alfandysurya/finaci-trading-bot" target="_blank" rel="noopener">View repo</a></span></div>
         </article>
-        <article class="proj">
+        <article class="proj" data-bg="attn">
           <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / llm-from-scratch</div>
           <h3>GPT-style language model from scratch</h3>
           <p>A GPT-2-sized transformer written by hand in PyTorch, to understand how large language models work inside.</p>
@@ -1297,6 +1307,216 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   draw();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(draw, 120); });
+})();
+</script>
+<script>
+// Faint background animations for the project cards (one per data-bg value).
+// Each scene draws in a 560x440 box anchored to the right of its card; colours come from
+// the page tokens, so they follow the light/dark theme. Still frame under reduced motion,
+// and nothing is drawn for cards that are off screen (the rail scrolls sideways).
+(function () {
+  var DIGITS = [[3,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000015520000000000000000000000059999610000000000000000000059999998200000000000000000004995448994000000000000000000696000289960000000000000000099200002799600000000000000007910000028993000000000000000591047333599400000000000000039319999999983100000000000000301899999999993000000000000000036699999999972000000000000000001111115999720000000000000120000000027996000000000000389300000000089830000000000039992000000002997000000000000499200000000499500000000000007986100004799950000000000000089999999999971000000000000000368999999741000000000000000000115343100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[7,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000376521000000000000000000000089999977777777620000000000002434689899998995000000000000000001202222189400000000000000000000000039710000000000000000000000018930000000000000000000000005982000000000000000000000002992000000000000000000000000597000000000000000000000000079200000000000000000000000049600000000000000000000000039820000000000000000000000018960000000000000000000000007981000000000000000000000001993000000000000000000000001894000000000000000000000000599200000000000000000000000299920000000000000000000000049981000000000000000000000004971000000000000000000000000000000000000000000"],[0,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000059710000000000000000000000019994000000000000000000000017999400000000000000000000047999964200000000000000000009999999982000000000000000006999998899900000000000000002899995324994000000000000001899985000189940000000000000199971000004999100000000000019971000000179910000000000001990000000017996000000000000599000000004999100000000000089900000012899810000000000008990000005999820000000000000899000006899960000000000000089933899999990000000000000004999999999995000000000000000189999999871000000000000000002599999940000000000000000000003696331000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[5,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001222153200000000000000000035899989990000000000000001599999999999000000000000000299999998666600000000000153028886421000000000000000079300101000000000000000000069500000000000000000000000059810000000000000000000000039810000000000000000000000005960000000000000000000000000899420000000000000000000000099999534311310000000000000005999999999998600000000000000028899999999994000000000000000002379999999600000000000000000004995269960000000000000000000299979995000000000000000000006999996000000000000000000000168984000000000000000000000000351000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[2,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000446995300000000000000000000699999981000000000000000000699985699400000000000000000299710007950000000000000000039710004992000000000000000000110000799200000000000000000000000499700000000000000000000000399820000000000000000000000049950000000000000000000000069960000000000000000000000018981000000000000000000000007995000000000000000000000003997000000000000000000000001799500000000000000000000000599600000000000000000000000099910000000000000000000000009992111100011155550000000000999999996569999999400000000069999999999999964420000000000444469995441000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[8,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002220000000000000000000000004999777752000000000000000006999999999981000000000000027997442332589600000000000005997100000005970000000000000599100000003997000000000000049940000001899600000000000000598100015999610000000000000017970138998500000000000000000179889984100000000000000000048999830000000000000000002699999940000000000000000158999742799100000000000000689996200399920000000000000049997346799981000000000000000599999999981000000000000000001457777741000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[4,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002800000002100000000000000000480000000560000000000000000078000000037000000000000000029500000004910000000000000028800000000791000000000000006920000000199100000000000003970000000059700000000000000694000000018920000000000000189000000005970000000000000019600000000696000000000000000771000000199400000000000000069733335679940000000000000001699999889990000000000000000002333300699000000000000000000000000049920000000000000000000000004990000000000000000000000000499000000000000000000000000059900000000000000000000000008840000000000000000000000000620000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[9,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005700000000000000000000000038991000000000000000000000018999610000000000000000000005999998400000000000000000001997799981000000000000000000397003899710000000000000000039300069970000000000000000006950008995000000000000000000397136989810000000000000000018999971895000000000000000000289950059810000000000000000002650000696000000000000000000000000039810000000000000000000000000694000000000000000000000000029910000000000000000000000000496000000000000000000000000018920000000000000000000000000196000000000000000000000000007910000000000000000000000000083000000000000000000000000000000000000000000000000000000000000"],[1,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000019400000000000000000000000003930000000000000000000000000590000000000000000000000000295000000000000000000000000039200000000000000000000000007800000000000000000000000001980000000000000000000000000397000000000000000000000000059300000000000000000000000028700000000000000000000000004960000000000000000000000000693000000000000000000000000188000000000000000000000000049600000000000000000000000005950000000000000000000000000892000000000000000000000000299200000000000000000000000059700000000000000000000000008940000000000000000000000000760000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],[6,"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000079600000000000000000000000059940000000000000000000000049720000000000000000000000005940000000000000000000000000592000000000000000000000000197000000000000000000000000059700000002331000000000000008930000058999840000000000000880000289986898100000000000495001499851006920000000000069400599720000592000000000007940189500000057000000000000794059600000005700000000000079406970000001960000000000007940189410000792000000000001894001797003794000000000000079600003115994000000000000001797322579983000000000000000018999999951000000000000000000145855510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"]];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var C = {};
+  function readTheme() {
+    var cs = getComputedStyle(document.documentElement);
+    C.pos = cs.getPropertyValue('--viz-new').trim();
+    C.neg = cs.getPropertyValue('--viz-old').trim();
+    C.hi = cs.getPropertyValue('--viz-hi').trim();
+    C.line = cs.getPropertyValue('--line').trim();
+    C.muted = cs.getPropertyValue('--muted').trim();
+  }
+  readTheme();
+  new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (matchMedia('(prefers-color-scheme: dark)').addEventListener) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
+
+  function rand(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function cubic(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
+
+  // ---- CNN: same scene as the explainer's intro ----
+  var KS = [[-1, 0, 1, -2, 0, 2, -1, 0, 1], [-1, -2, -1, 0, 0, 0, 1, 2, 1]];
+  var pick = DIGITS.map(function (d) {
+    var px = new Float32Array(784);
+    for (var i = 0; i < 784; i++) px[i] = +d[1][i] / 9;
+    var maps = KS.map(function (k) {
+      var c = new Float32Array(784), p = new Float32Array(196), m = 1e-6, x, y, i, j;
+      for (y = 0; y < 28; y++) for (x = 0; x < 28; x++) {
+        var v = 0;
+        for (j = -1; j <= 1; j++) for (i = -1; i <= 1; i++) {
+          var yy = y + j, xx = x + i;
+          if (yy >= 0 && yy < 28 && xx >= 0 && xx < 28) v += px[yy * 28 + xx] * k[(j + 1) * 3 + i + 1];
+        }
+        c[y * 28 + x] = Math.abs(v);
+      }
+      for (y = 0; y < 14; y++) for (x = 0; x < 14; x++) {
+        var w = Math.max(c[2 * y * 28 + 2 * x], c[2 * y * 28 + 2 * x + 1], c[(2 * y + 1) * 28 + 2 * x], c[(2 * y + 1) * 28 + 2 * x + 1]);
+        p[y * 14 + x] = w; if (w > m) m = w;
+      }
+      for (i = 0; i < 196; i++) p[i] /= m;
+      return p;
+    });
+    return { label: d[0], px: px, maps: maps };
+  });
+  var IN = { x: 24, y: 94, c: 9 }, FM = [{ x: 318, y: 84, c: 8 }, { x: 318, y: 244, c: 8 }], OUT = { x: 522, y0: 67, dy: 34 };
+  var SCAN = 4.6, HOLD = 2.2, FADE = 0.8, CYCLE = SCAN + HOLD + FADE;
+
+  function cnn(g, t) {
+    var k = Math.floor(t / CYCLE) % pick.length, lt = t % CYCLE;
+    if (reduce.matches) { k = 0; lt = SCAN + 1; }
+    var fade = lt > SCAN + HOLD ? 1 - (lt - SCAN - HOLD) / FADE : Math.min(1, lt / 0.5);
+    var scan = Math.min(1, lt / SCAN), s = pick[k], i, x, y;
+    g.strokeStyle = C.line; g.lineWidth = 1; g.globalAlpha = 1;
+    g.beginPath();
+    for (i = 0; i <= 28; i += 2) {
+      g.moveTo(IN.x + i * IN.c + 0.5, IN.y); g.lineTo(IN.x + i * IN.c + 0.5, IN.y + 28 * IN.c);
+      g.moveTo(IN.x, IN.y + i * IN.c + 0.5); g.lineTo(IN.x + 28 * IN.c, IN.y + i * IN.c + 0.5);
+    }
+    g.stroke();
+    g.fillStyle = C.pos;
+    for (y = 0; y < 28; y++) for (x = 0; x < 28; x++) {
+      var v = s.px[y * 28 + x]; if (v < 0.05) continue;
+      g.globalAlpha = v * 0.55 * fade; g.fillRect(IN.x + x * IN.c + 1, IN.y + y * IN.c + 1, IN.c - 2, IN.c - 2);
+    }
+    var n = Math.floor(scan * 196), sx = n % 14, sy = Math.floor(n / 14);
+    FM.forEach(function (fm, m) {
+      g.globalAlpha = 0.9; g.strokeStyle = C.line; g.strokeRect(fm.x - 0.5, fm.y - 0.5, 14 * fm.c + 1, 14 * fm.c + 1);
+      g.fillStyle = m ? C.neg : C.pos;
+      for (var i = 0; i < Math.min(n + 1, 196); i++) {
+        var v = s.maps[m][i]; if (v < 0.08) continue;
+        g.globalAlpha = v * 0.6 * fade; g.fillRect(fm.x + (i % 14) * fm.c + 0.5, fm.y + Math.floor(i / 14) * fm.c + 0.5, fm.c - 1, fm.c - 1);
+      }
+    });
+    if (scan < 1) {
+      var fx = IN.x + (2 * sx - 0.5) * IN.c, fy = IN.y + (2 * sy - 0.5) * IN.c;
+      g.globalAlpha = 0.75 * fade; g.strokeStyle = C.hi; g.lineWidth = 1.5; g.strokeRect(fx, fy, 3 * IN.c, 3 * IN.c);
+      FM.forEach(function (fm) {
+        var tx = fm.x + sx * fm.c + fm.c / 2, ty = fm.y + sy * fm.c + fm.c / 2;
+        g.globalAlpha = 0.3 * fade; g.lineWidth = 1; g.beginPath(); g.moveTo(fx + 3 * IN.c, fy + 1.5 * IN.c); g.lineTo(tx, ty); g.stroke();
+        g.globalAlpha = 0.8 * fade; g.fillStyle = C.hi; g.fillRect(tx - fm.c / 2 + 0.5, ty - fm.c / 2 + 0.5, fm.c - 1, fm.c - 1);
+      });
+    }
+    var win = Math.max(0, Math.min(1, (lt - SCAN) / 0.9));
+    var ex = FM[0].x + 14 * FM[0].c + 6, ey = (FM[0].y + FM[1].y + 14 * FM[1].c) / 2;
+    g.lineWidth = 1;
+    for (var d = 0; d < 10; d++) {
+      var oy = OUT.y0 + d * OUT.dy, on = d === s.label && win > 0;
+      g.globalAlpha = (0.18 + (on ? 0.45 * win : 0)) * fade; g.strokeStyle = on ? C.pos : C.line;
+      g.beginPath(); g.moveTo(ex, ey); g.bezierCurveTo(ex + 40, ey, OUT.x - 50, oy, OUT.x - 9, oy); g.stroke();
+      if (scan < 1) {
+        var p = (lt * 0.55 + d * 0.13) % 1;
+        g.globalAlpha = 0.35 * fade * Math.sin(Math.PI * p); g.fillStyle = C.pos;
+        g.beginPath(); g.arc(cubic(ex, ex + 40, OUT.x - 50, OUT.x - 9, p), cubic(ey, ey, oy, oy, p), 1.8, 0, 7); g.fill();
+      }
+      g.beginPath(); g.arc(OUT.x, oy, 7, 0, 7);
+      if (on) { g.globalAlpha = 0.5 * win * fade; g.fillStyle = C.pos; g.fill(); }
+      g.globalAlpha = (on ? 0.35 + 0.55 * win : 0.35) * fade; g.strokeStyle = on ? C.pos : C.muted; g.stroke();
+    }
+  }
+
+  // ---- trading: a price series scrolls by, with a fast and a slow moving average; crossings are marked ----
+  var PRICES = (function () {
+    var a = [], p = 100;
+    for (var i = 0; i < 900; i++) { p += Math.sin(i / 70) * 0.35 + (rand(i) - 0.5) * 2.2; a.push(p); }
+    return a;
+  })();
+  function ma(i, w) { var s = 0; for (var j = 0; j < w; j++) s += PRICES[Math.max(0, i - j)]; return s / w; }
+  function chart(g, t) {
+    var N = 150, start = reduce.matches ? 400 : 60 + Math.floor((t * 9) % (PRICES.length - N - 60));
+    var frac = reduce.matches ? 0 : (t * 9) % 1;
+    var lo = 1e9, hi = -1e9, i;
+    for (i = start; i < start + N + 1; i++) { lo = Math.min(lo, PRICES[i]); hi = Math.max(hi, PRICES[i]); }
+    var X = function (i) { return 20 + ((i - start - frac) / N) * 520; };
+    var Y = function (v) { return 380 - ((v - lo) / (hi - lo + 1e-6)) * 300; };
+    g.lineWidth = 1; g.strokeStyle = C.line; g.globalAlpha = 1;
+    g.beginPath(); for (i = 0; i <= 4; i++) { g.moveTo(20, 80 + i * 75 + 0.5); g.lineTo(540, 80 + i * 75 + 0.5); } g.stroke();
+    function series(fn, col, a, w) {
+      g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.beginPath();
+      for (var i = start; i < start + N + 1; i++) { var x = X(i), y = Y(fn(i)); i === start ? g.moveTo(x, y) : g.lineTo(x, y); }
+      g.stroke();
+    }
+    series(function (i) { return PRICES[i]; }, C.muted, 0.55, 1.2);
+    series(function (i) { return ma(i, 20); }, C.pos, 0.8, 2);
+    series(function (i) { return ma(i, 60); }, C.neg, 0.8, 2);
+    for (i = start + 1; i < start + N + 1; i++) {
+      var d0 = ma(i - 1, 20) - ma(i - 1, 60), d1 = ma(i, 20) - ma(i, 60);
+      if (d0 * d1 > 0 || d0 === d1) continue;
+      var x = X(i), y = Y(ma(i, 20)), up = d1 > 0;
+      g.globalAlpha = 0.9; g.fillStyle = up ? C.pos : C.neg;
+      g.beginPath();
+      if (up) { g.moveTo(x, y + 10); g.lineTo(x - 6, y + 20); g.lineTo(x + 6, y + 20); }
+      else { g.moveTo(x, y - 10); g.lineTo(x - 6, y - 20); g.lineTo(x + 6, y - 20); }
+      g.fill();
+    }
+  }
+
+  // ---- LLM: causal self-attention; each new row attends over the tokens before it ----
+  function attn(g, t) {
+    var T = 12, c = 24, ox = 220, oy = 80;
+    var row = reduce.matches ? T - 1 : Math.floor(t * 1.4) % (T + 3);
+    var i, j;
+    for (i = 0; i < T; i++) {
+      var w = 14 + rand(i * 7) * 14;
+      g.globalAlpha = i <= row ? 0.6 : 0.25; g.fillStyle = C.muted;
+      g.fillRect(ox + i * c + (c - 16) / 2, oy - 22, 16, 6);                 // tokens along the top
+      g.fillRect(ox - 14 - w, oy + i * c + c / 2 - 3, w, 6);                 // and down the side
+    }
+    for (i = 0; i < T; i++) {
+      var sum = 0, wts = [];
+      for (j = 0; j <= i; j++) { var e = Math.exp(2.4 * rand(i * 31 + j * 7 + Math.floor(t / 9)) + (j === i ? 0.6 : 0)); wts.push(e); sum += e; }
+      for (j = 0; j < T; j++) {
+        var x = ox + j * c, y = oy + i * c;
+        if (j > i) { g.globalAlpha = 0.5; g.strokeStyle = C.line; g.lineWidth = 1; g.strokeRect(x + 1.5, y + 1.5, c - 3, c - 3); continue; }
+        var a = wts[j] / sum, live = i < row ? 1 : i === row ? 1 : 0;
+        g.globalAlpha = live ? (0.12 + 0.75 * a) * (i === row ? 1 : 0.7) : 0.06;
+        g.fillStyle = i === row ? C.pos : C.pos;
+        g.fillRect(x + 1.5, y + 1.5, c - 3, c - 3);
+      }
+    }
+    if (row < T) {
+      g.globalAlpha = 0.8; g.strokeStyle = C.hi; g.lineWidth = 1.5;
+      g.strokeRect(ox + 0.5, oy + row * c + 0.5, (row + 1) * c - 1, c - 1);
+      // the next token comes out to the right
+      g.globalAlpha = 0.6; g.fillStyle = C.neg;
+      g.fillRect(ox + T * c + 16, oy + row * c + c / 2 - 3, 18 + rand(row) * 12, 6);
+    }
+  }
+
+  var SCENES = { cnn: cnn, chart: chart, attn: attn };
+  var items = [];
+  document.querySelectorAll('.proj[data-bg]').forEach(function (card) {
+    var fn = SCENES[card.getAttribute('data-bg')]; if (!fn) return;
+    var cv = document.createElement('canvas'); cv.className = 'proj-bg'; cv.setAttribute('aria-hidden', 'true');
+    card.insertBefore(cv, card.firstChild);
+    var it = { card: card, cv: cv, g: cv.getContext('2d'), fn: fn, vis: false, w: 0, h: 0 };
+    items.push(it);
+  });
+  if (!items.length) return;
+  function size(it) {
+    var r = it.card.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (Math.round(r.width) === it.w && Math.round(r.height) === it.h) return;
+    it.w = Math.round(r.width); it.h = Math.round(r.height);
+    it.cv.width = it.w * dpr; it.cv.height = it.h * dpr; it.dpr = dpr;
+  }
+  var t0 = null, raf = 0;
+  function frame(now) {
+    if (t0 === null) t0 = now;
+    var t = Math.max(0, now - t0) / 1000, any = false;
+    items.forEach(function (it) {
+      if (!it.vis) return; any = true; size(it);
+      var g = it.g, sc = Math.min(it.h * 0.86 / 440, it.w * 0.7 / 560);
+      g.setTransform(it.dpr, 0, 0, it.dpr, 0, 0); g.clearRect(0, 0, it.w, it.h);
+      g.translate(it.w - 560 * sc - 12, (it.h - 440 * sc) / 2); g.scale(sc, sc);
+      it.fn(g, t); g.globalAlpha = 1;
+    });
+    raf = any && !reduce.matches && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { items.forEach(function (it) { if (it.card === e.target) it.vis = e.isIntersecting; }); }); kick(); });
+  items.forEach(function (it) { io.observe(it.card); });
+  new MutationObserver(function () { setTimeout(function () { raf = 0; kick(); }, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('visibilitychange', kick);
+  window.addEventListener('resize', kick);
+  if (reduce.addEventListener) reduce.addEventListener('change', kick);
 })();
 </script>
 </body>
