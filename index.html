@@ -692,6 +692,7 @@ html { background: var(--bg); }
 .proj-bg { display: block; flex: none; width: 112px; height: 80px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); pointer-events: none; }
 /* phones: a compact card. Repo name on top, title beside a small thumbnail, no bullet list */
 @media (max-width: 560px) {
+  .rail.prail { grid-auto-columns: 100%; }
   .rail.prail > .proj { padding: 18px; gap: 10px; }
   .proj-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ph ph" "h3 bg"; align-items: center; column-gap: 12px; row-gap: 8px; }
   .proj-head .proj-title { display: contents; }
