@@ -293,7 +293,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   .flow { grid-template-columns: minmax(0, 1fr); }
   .hl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hl b { font-size: 26px; }
-  .links .btn { flex: 1 1 auto; }
+  .links .btn { flex: 1 1 140px; justify-content: center; }
   .fig { height: 200px; }
   .rank .hide-s { display: none; }
 }

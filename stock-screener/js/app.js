@@ -1,4 +1,4 @@
-import { GROUPS, runScan } from './scan.js?v=6';
+import { GROUPS, runScan } from './scan.js?v=7';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -128,16 +128,16 @@ function renderChart() {
     <text class="stop-l" x="${W - m.r + 6}" y="${y(stop) + 4}">${narrow ? '' : 'Stop '}${(+stop).toFixed(0)}</text>
     <circle class="last" cx="${x(last[0])}" cy="${y(last[1])}" r="4.5"/>
     <text class="last-l" x="${W - m.r + 6}" y="${Math.min(y(last[1]) + 4, y(stop) - 12)}">${(+last[1]).toFixed(narrow ? 0 : 2)}</text>
-    <line class="hair" id="hair" y1="${m.t}" y2="${H - m.b}" x1="-10" x2="-10"/>`;
+    <line class="hair" id="hair" y1="${m.t}" y2="${H - m.b}" x1="0" x2="0" visibility="hidden"/>`;
   svgEl.onpointermove = (e) => {
     const r = svgEl.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left - m.l) / (W - m.l - m.r)) * (n - 1))));
     if (series[i] === null) return;
-    const h = svgEl.querySelector('#hair'); h.setAttribute('x1', x(i)); h.setAttribute('x2', x(i));
+    const h = svgEl.querySelector('#hair'); h.setAttribute('x1', x(i)); h.setAttribute('x2', x(i)); h.setAttribute('visibility', 'visible');
     if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; fig.appendChild(tip); }
     tip.hidden = false; tip.style.left = x(i) + 'px'; tip.style.top = y(series[i]) + 'px';
     tip.textContent = `${fmtDate(dates[i])} · ${usd(series[i])}`;
   };
-  svgEl.onpointerleave = () => { if (tip) tip.hidden = true; const h = svgEl.querySelector('#hair'); if (h) { h.setAttribute('x1', -10); h.setAttribute('x2', -10); } };
+  svgEl.onpointerleave = () => { if (tip) tip.hidden = true; const h = svgEl.querySelector('#hair'); if (h) h.setAttribute('visibility', 'hidden'); };
 }
 const chartRO = new ResizeObserver(() => { if (result) renderChart(); });
 chartRO.observe(fig);

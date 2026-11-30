@@ -549,10 +549,10 @@ header.top .wrap { max-width: none; min-height: 56px; padding-left: 20px; paddin
 .ct:hover .go, .ct:focus-visible .go { stroke: var(--accent); transform: translate(2px, -2px); }
 .ct:hover .ct-t span { color: var(--accent); }
 .ct-row:only-child, .ct-row:last-child { padding-right: 0; }
-.ct-row:last-child .ct { padding-right: 20px; }
+.ct-row:last-child .ct { padding-right: 16px; } /* arrow lines up with the Copy button's right edge */
 .ct-row:first-child:not(:last-child) .ct { padding-right: 4px; }
-@media (max-width: 520px) { .ct { padding: 16px; gap: 12px; } .ct-t span { font-size: 15px; } .ct-row { padding-right: 12px; } .ct-row:first-child:not(:last-child) .go { display: none; } #email { white-space: nowrap; overflow-wrap: normal; } }
-@media (max-width: 380px) { .ct { padding: 14px 12px; gap: 10px; } #email { font-size: 13.5px; } .ct-row .copy { padding: 0 11px; } .ct-row { padding-right: 10px; gap: 8px; } }
+@media (max-width: 520px) { .ct { padding: 16px; gap: 12px; } .ct-row:last-child .ct { padding-right: 12px; } .ct-t span { font-size: 15px; } .ct-row { padding-right: 12px; } .ct-row:first-child:not(:last-child) .go { display: none; } #email { white-space: nowrap; overflow-wrap: normal; } }
+@media (max-width: 380px) { .ct { padding: 14px 12px; gap: 10px; } .ct-row:last-child .ct { padding-right: 10px; } #email { font-size: 13.5px; } .ct-row .copy { padding: 0 11px; } .ct-row { padding-right: 10px; gap: 8px; } }
 @media (max-width: 340px) { .ct-row:first-child { flex-wrap: wrap; padding-right: 0; } .ct-row:first-child .ct { flex-basis: 100%; padding-bottom: 6px; } .ct-row:first-child .copy { margin: 0 0 12px 44px; } }
 /* v32: CV as a document card */
 .cvbar { margin-top: 40px; padding: 22px 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px 24px; }
@@ -725,7 +725,7 @@ html { background: var(--bg); }
 .gh-map .l4, .gh-legend .l4 { background: var(--accent); }
 .gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 12px; color: var(--muted); }
 .gh-legend i { display: inline-block; }
-@media (max-width: 560px) { .gh-map { min-width: 830px; } .gh-btn { min-height: 38px; padding: 0 14px; font-size: 14px; gap: 6px; } .gh-act { margin-bottom: 28px; } .gh-sum { font-size: 15px; } }
+@media (max-width: 560px) { .gh-map { min-width: 830px; } .gh-btn { padding: 0 16px; font-size: 14px; gap: 6px; } .gh-act { margin-bottom: 28px; } .gh-sum { font-size: 15px; } }
 .proj ul.pts li::before { width: 5px; height: 5px; border-radius: 50%; top: calc(.8em - 2.5px); background: var(--accent-2); }
 </style>
 </head>
