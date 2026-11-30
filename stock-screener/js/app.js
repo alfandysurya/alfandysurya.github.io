@@ -1,4 +1,4 @@
-import { GROUPS, runScan } from './scan.js';
+import { GROUPS, runScan } from './scan.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
