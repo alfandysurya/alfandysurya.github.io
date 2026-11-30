@@ -704,16 +704,12 @@ html { background: var(--bg); }
   .rail.prail > .proj > .foot { padding-top: 4px; gap: 14px; }
 }
 
-/* GitHub activity card under the project rail: a year of contributions as a heatmap */
-.gh-card { margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); display: grid; gap: 18px; min-width: 0; }
-.gh-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.gh-who { display: grid; gap: 8px; min-width: 0; }
-.gh-card .ph { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
-.gh-card .ph svg { color: var(--accent-2); }
-.gh-card h3 { font-size: 20px; }
+/* GitHub activity above the project rail: a year of contributions as a heatmap, straight on the page background */
+.gh-act { display: grid; gap: 12px; margin: 0 0 36px; min-width: 0; }
+.gh-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
 .gh-sum { font-size: 15.5px; color: var(--ink-2); }
 .gh-sum b { color: var(--accent); font-weight: 600; }
-.gh-card .btn { min-height: 40px; padding: 0 18px; font-size: 14.5px; }
+.gh-link { font-size: 15px; color: var(--ink); }
 .gh-scroll { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .gh-scroll:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; border-radius: 6px; }
 .gh-map { display: grid; grid-template-columns: 30px repeat(53, minmax(0, 1fr)); grid-template-rows: 16px; grid-auto-rows: auto; gap: 3px; width: 100%; min-width: 760px; font-size: 11px; line-height: 1; color: var(--muted); }
@@ -728,7 +724,7 @@ html { background: var(--bg); }
 .gh-map .l4, .gh-legend .l4 { background: var(--accent); }
 .gh-legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font-size: 12px; color: var(--muted); }
 .gh-legend i { display: inline-block; }
-@media (max-width: 560px) { .gh-map { min-width: 830px; } .gh-card { padding: 18px; gap: 14px; } .gh-card h3 { font-size: 18px; } .gh-sum { font-size: 15px; } .gh-legend { justify-content: flex-start; } }
+@media (max-width: 560px) { .gh-map { min-width: 830px; } .gh-act { margin-bottom: 28px; } .gh-sum { font-size: 15px; } .gh-legend { justify-content: flex-start; } }
 .proj ul.pts li::before { width: 5px; height: 5px; border-radius: 50%; top: calc(.8em - 2.5px); background: var(--accent-2); }
 </style>
 </head>
@@ -904,7 +900,17 @@ html { background: var(--bg); }
 
   <section class="block" id="projects">
     <div class="wrap">
-      <div class="sec-head"><h2>Personal projects</h2><div class="form-row"><a href="https://github.com/alfandysurya" target="_blank" rel="noopener">github.com/alfandysurya</a></div></div>
+      <div class="sec-head"><h2>Personal projects</h2></div>
+      <div class="gh-act" id="gh-card">
+        <div class="gh-top">
+          <p class="gh-sum" id="gh-sum" aria-live="polite">GitHub contributions over the last year.</p>
+          <a class="gh-link" href="https://github.com/alfandysurya" target="_blank" rel="noopener">github.com/alfandysurya</a>
+        </div>
+        <div class="gh-scroll" id="gh-scroll" tabindex="0" aria-label="GitHub contribution heatmap, scroll sideways">
+          <div class="gh-map" id="gh-map" role="img" aria-label="GitHub contribution heatmap for the last year"></div>
+        </div>
+        <div class="gh-legend" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
+      </div>
       <div class="rail-shell"><button class="arrow side left" id="proj-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rail prail" id="prail" tabindex="0" aria-label="Personal projects, scroll sideways">
         <article class="proj" data-bg="cnn">
           <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / digit-machine-explainer</div>
@@ -942,20 +948,6 @@ html { background: var(--bg); }
             <span class="proj-btns"><a class="btn ghost" href="https://github.com/alfandysurya/llm-from-scratch" target="_blank" rel="noopener">View repo</a></span></div>
         </article>
       </div><button class="arrow side right" id="proj-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <article class="gh-card" id="gh-card" aria-labelledby="gh-title">
-        <div class="gh-top">
-          <div class="gh-who">
-            <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/alfandysurya</div>
-            <h3 id="gh-title">GitHub activity</h3>
-            <p class="gh-sum" id="gh-sum" aria-live="polite">Contributions over the last year.</p>
-          </div>
-          <a class="btn ghost" href="https://github.com/alfandysurya" target="_blank" rel="noopener">View GitHub profile</a>
-        </div>
-        <div class="gh-scroll" id="gh-scroll" tabindex="0" aria-label="Contribution heatmap, scroll sideways">
-          <div class="gh-map" id="gh-map" role="img" aria-label="Contribution heatmap for the last year"></div>
-        </div>
-        <div class="gh-legend" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
-      </article>
     </div>
   </section>
 
@@ -1617,10 +1609,10 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
       var by = {}; j.contributions.forEach(function (c) { by[c.date] = c; });
       draw(by);
       var total = j.total && typeof j.total.lastYear === 'number' ? j.total.lastYear : (j.contributions || []).reduce(function (a, c) { return a + c.count; }, 0);
-      sum.innerHTML = '<b>' + total.toLocaleString('en-US') + '</b> contributions in the last year.';
+      sum.innerHTML = '<b>' + total.toLocaleString('en-US') + '</b> GitHub contributions in the last year.';
       map.setAttribute('aria-label', total + ' contributions in the last year');
     })
-    .catch(function () { sum.textContent = 'Activity could not load right now. The full graph is on GitHub.'; });
+    .catch(function () { sum.textContent = 'GitHub activity could not load right now. The full graph is on GitHub.'; });
   window.addEventListener('resize', function () { scroller.scrollLeft = scroller.scrollWidth; });
 })();
 </script>
