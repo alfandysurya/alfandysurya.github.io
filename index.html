@@ -686,9 +686,11 @@ html { background: var(--bg); }
 .proj .tag { display: inline-flex; align-items: center; gap: 6px; }
 .proj .tag svg.ti { width: 13px; height: 13px; flex: none; fill: currentColor; color: var(--ink-2); }
 .proj .tag svg.ti.line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* small animated tile at the top left of each project card, drawn in the accent colour */
-.proj-bg { display: block; width: 168px; height: 132px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); pointer-events: none; }
-@media (max-width: 560px) { .proj-bg { width: 132px; height: 104px; } }
+/* small animated thumbnail beside each project card's title, drawn in the accent colour */
+.proj-head { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.proj-head .proj-title { display: grid; gap: 8px; min-width: 0; }
+.proj-bg { display: block; flex: none; width: 112px; height: 80px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); pointer-events: none; }
+@media (max-width: 560px) { .proj-bg { width: 88px; height: 64px; } .proj-head { gap: 12px; } }
 </style>
 </head>
 <body>
@@ -957,7 +959,7 @@ html { background: var(--bg); }
         </article>
         <article class="proj" data-bg="chart">
           <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / finaci-trading-bot</div>
-          <h3>Paper-first stock trading assistant</h3>
+          <h3>A trading bot that has to beat the market first</h3>
           <p>A Python tool that scores US stocks and proposes monthly trades for a person to review. It never places orders itself.</p>
           <ul class="pts">
             <li>Fixed trend rule (50-day above 200-day moving average) with fees, position limits and a drawdown pause.</li>
@@ -1481,7 +1483,14 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   document.querySelectorAll('.proj[data-bg]').forEach(function (card) {
     var fn = SCENES[card.getAttribute('data-bg')]; if (!fn) return;
     var cv = document.createElement('canvas'); cv.className = 'proj-bg'; cv.setAttribute('aria-hidden', 'true');
-    card.insertBefore(cv, card.firstChild);
+    // thumbnail on the left, repo name and title stacked beside it
+    var head = document.createElement('div'); head.className = 'proj-head';
+    var ttl = document.createElement('div'); ttl.className = 'proj-title';
+    var ph = card.querySelector('.ph'), h3 = card.querySelector('h3');
+    card.insertBefore(head, ph || card.firstChild);
+    head.appendChild(cv); head.appendChild(ttl);
+    if (ph) ttl.appendChild(ph);
+    if (h3) ttl.appendChild(h3);
     var g = cv.getContext('2d');
     // the scenes were tuned as faint backdrops; in a small tile they need more ink
     var ga = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha');
@@ -1502,7 +1511,7 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
     var t = Math.max(0, now - t0) / 1000, any = false;
     items.forEach(function (it) {
       if (!it.vis) return; any = true; size(it);
-      var g = it.g, b = it.box, bw = b[2] - b[0], bh = b[3] - b[1], sc = Math.min((it.h - 20) / bh, (it.w - 20) / bw);
+      var g = it.g, b = it.box, bw = b[2] - b[0], bh = b[3] - b[1], sc = Math.min((it.h - 12) / bh, (it.w - 12) / bw);
       g.setTransform(it.dpr, 0, 0, it.dpr, 0, 0); g.clearRect(0, 0, it.w, it.h);
       g.translate((it.w - bw * sc) / 2 - b[0] * sc, (it.h - bh * sc) / 2 - b[1] * sc); g.scale(sc, sc);
       it.fn(g, t); g.globalAlpha = 1;
