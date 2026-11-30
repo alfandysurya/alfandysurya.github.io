@@ -686,16 +686,9 @@ html { background: var(--bg); }
 .proj .tag { display: inline-flex; align-items: center; gap: 6px; }
 .proj .tag svg.ti { width: 13px; height: 13px; flex: none; fill: currentColor; color: var(--ink-2); }
 .proj .tag svg.ti.line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* faint animated backdrop in each project card */
-:root { --viz-hi: #e0a13a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --viz-hi: #f0b85a; } }
-:root[data-theme="dark"] { --viz-hi: #f0b85a; }
-.rail.prail > .proj { position: relative; overflow: hidden; isolation: isolate; }
-.rail.prail > .proj > :not(.proj-bg) { position: relative; z-index: 1; }
-.proj-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .32;
-  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 72%); mask-image: linear-gradient(90deg, transparent 18%, #000 72%); }
-:root[data-theme="dark"] .proj-bg { opacity: .38; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .proj-bg { opacity: .38; } }
+/* small animated tile at the top left of each project card, drawn in the accent colour */
+.proj-bg { display: block; width: 168px; height: 132px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); pointer-events: none; }
+@media (max-width: 560px) { .proj-bg { width: 132px; height: 104px; } }
 </style>
 </head>
 <body>
@@ -1310,7 +1303,7 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
 })();
 </script>
 <script>
-// Faint background animations for the project cards (one per data-bg value).
+// Small animated tiles for the project cards (one per data-bg value).
 // Each scene draws in a 560x440 box anchored to the right of its card; colours come from
 // the page tokens, so they follow the light/dark theme. Still frame under reduced motion,
 // and nothing is drawn for cards that are off screen (the rail scrolls sideways).
@@ -1320,11 +1313,11 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   var C = {};
   function readTheme() {
     var cs = getComputedStyle(document.documentElement);
-    C.pos = cs.getPropertyValue('--viz-new').trim();
-    C.neg = cs.getPropertyValue('--viz-old').trim();
-    C.hi = cs.getPropertyValue('--viz-hi').trim();
-    C.line = cs.getPropertyValue('--line').trim();
-    C.muted = cs.getPropertyValue('--muted').trim();
+    var a = cs.getPropertyValue('--accent').trim(), n = parseInt(a.slice(1), 16);
+    var rgb = [n >> 16, (n >> 8) & 255, n & 255].join(',');
+    C.pos = C.neg = C.hi = a;
+    C.line = 'rgba(' + rgb + ',.22)';
+    C.muted = 'rgba(' + rgb + ',.6)';
   }
   readTheme();
   new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -1436,7 +1429,7 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
     }
     series(function (i) { return PRICES[i]; }, C.muted, 0.55, 1.2);
     series(function (i) { return ma(i, 20); }, C.pos, 0.8, 2);
-    series(function (i) { return ma(i, 60); }, C.neg, 0.8, 2);
+    g.setLineDash([8, 6]); series(function (i) { return ma(i, 60); }, C.neg, 0.8, 2); g.setLineDash([]);
     for (i = start + 1; i < start + N + 1; i++) {
       var d0 = ma(i - 1, 20) - ma(i - 1, 60), d1 = ma(i, 20) - ma(i, 60);
       if (d0 * d1 > 0 || d0 === d1) continue;
@@ -1482,17 +1475,23 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
   }
 
   var SCENES = { cnn: cnn, chart: chart, attn: attn };
+  // the part of each scene's 560x440 box that has content, so the tile is filled
+  var BOX = { cnn: [18, 60, 534, 384], chart: [14, 72, 546, 386], attn: [150, 50, 560, 372] };
   var items = [];
   document.querySelectorAll('.proj[data-bg]').forEach(function (card) {
     var fn = SCENES[card.getAttribute('data-bg')]; if (!fn) return;
     var cv = document.createElement('canvas'); cv.className = 'proj-bg'; cv.setAttribute('aria-hidden', 'true');
     card.insertBefore(cv, card.firstChild);
-    var it = { card: card, cv: cv, g: cv.getContext('2d'), fn: fn, vis: false, w: 0, h: 0 };
+    var g = cv.getContext('2d');
+    // the scenes were tuned as faint backdrops; in a small tile they need more ink
+    var ga = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha');
+    Object.defineProperty(g, 'globalAlpha', { set: function (v) { ga.set.call(this, Math.min(1, v * 1.6)); }, get: function () { return ga.get.call(this); } });
+    var it = { card: card, cv: cv, g: g, fn: fn, box: BOX[card.getAttribute('data-bg')], vis: false, w: 0, h: 0 };
     items.push(it);
   });
   if (!items.length) return;
   function size(it) {
-    var r = it.card.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var r = { width: it.cv.clientWidth, height: it.cv.clientHeight }, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (Math.round(r.width) === it.w && Math.round(r.height) === it.h) return;
     it.w = Math.round(r.width); it.h = Math.round(r.height);
     it.cv.width = it.w * dpr; it.cv.height = it.h * dpr; it.dpr = dpr;
@@ -1503,9 +1502,9 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
     var t = Math.max(0, now - t0) / 1000, any = false;
     items.forEach(function (it) {
       if (!it.vis) return; any = true; size(it);
-      var g = it.g, sc = Math.min(it.h * 0.86 / 440, it.w * 0.7 / 560);
+      var g = it.g, b = it.box, bw = b[2] - b[0], bh = b[3] - b[1], sc = Math.min((it.h - 20) / bh, (it.w - 20) / bw);
       g.setTransform(it.dpr, 0, 0, it.dpr, 0, 0); g.clearRect(0, 0, it.w, it.h);
-      g.translate(it.w - 560 * sc - 12, (it.h - 440 * sc) / 2); g.scale(sc, sc);
+      g.translate((it.w - bw * sc) / 2 - b[0] * sc, (it.h - bh * sc) / 2 - b[1] * sc); g.scale(sc, sc);
       it.fn(g, t); g.globalAlpha = 1;
     });
     raf = any && !reduce.matches && !document.hidden ? requestAnimationFrame(frame) : 0;
