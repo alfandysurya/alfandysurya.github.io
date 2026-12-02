@@ -727,6 +727,26 @@ html { background: var(--bg); }
 .gh-legend i { display: inline-block; }
 @media (max-width: 560px) { .gh-map { min-width: 830px; } .gh-btn { padding: 0 16px; font-size: 14px; gap: 6px; } .gh-act { margin-bottom: 28px; } .gh-sum { font-size: 15px; } }
 .proj ul.pts li::before { width: 5px; height: 5px; border-radius: 50%; top: calc(.8em - 2.5px); background: var(--accent-2); }
+/* projects: every card shown in full on desktop (no sideways rail); the last ones behind "Show all projects" */
+#projects .all-proj { display: none; margin-top: 24px; }
+@media (min-width: 861px) {
+  #projects .rail.prail { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; margin: 0; padding: 0; }
+  #projects .arrow.side { display: none !important; }
+  #projects .all-proj { display: inline-flex; }
+}
+@media (min-width: 1101px) {
+  #projects:not(.show-all) .rail.prail > .proj:nth-child(n+4) { display: none; }
+  /* three across is narrower, so the repo name gets its own line above the title and tile */
+  #projects .proj-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ph ph" "h3 bg"; align-items: center; column-gap: 14px; row-gap: 10px; }
+  #projects .proj-head .proj-title { display: contents; }
+  #projects .proj-head .ph { grid-area: ph; }
+  #projects .proj-head h3 { grid-area: h3; }
+  #projects .proj-bg { grid-area: bg; width: 96px; height: 68px; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  #projects .rail.prail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #projects:not(.show-all) .rail.prail > .proj:nth-child(n+3) { display: none; }
+}
 </style>
 </head>
 <body>
@@ -937,6 +957,18 @@ html { background: var(--bg); }
           <div class="foot"><div class="tags"><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>Python</span><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"/></svg>pandas</span><span class="tag"><svg class="ti line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M16 6h4v4"/></svg>Backtesting</span><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg>GitHub Actions</span></div>
             <span class="proj-btns"><a class="btn" href="/stock-screener/">Try it live <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="https://github.com/alfandysurya/finaci-trading-bot" target="_blank" rel="noopener">View repo</a></span></div>
         </article>
+        <article class="proj" data-bg="acct">
+          <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / clam</div>
+          <h3>Two Claude Code accounts on one computer</h3>
+          <p>A command-line tool and Mac menu bar app that run a personal and a work Claude Code account side by side, without logging in and out.</p>
+          <ul class="pts">
+            <li>Moves a chat to the other account with the same ID, or to whichever account has more usage left.</li>
+            <li>Shows 5-hour and weekly usage for both accounts in every chat, with alerts at 85% and 95%.</li>
+            <li>Code mode for connectors: a small model runs a short plan on the other account and returns only the answer, so a Jira lookup costs 21k tokens instead of 153k (86% fewer).</li>
+          </ul>
+          <div class="foot"><div class="tags"><span class="tag"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>Python</span><span class="tag"><svg class="ti line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Swift</span><span class="tag"><svg class="ti line" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 4 4-4 4M12 16h7"/></svg>CLI</span></div>
+            <span class="proj-btns"><a class="btn ghost" href="https://github.com/alfandysurya/clam" target="_blank" rel="noopener">View repo</a></span></div>
+        </article>
         <article class="proj" data-bg="attn">
           <div class="ph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>alfandysurya / llm-from-scratch</div>
           <h3>GPT-style language model from scratch</h3>
@@ -949,6 +981,7 @@ html { background: var(--bg); }
             <span class="proj-btns"><a class="btn ghost" href="https://github.com/alfandysurya/llm-from-scratch" target="_blank" rel="noopener">View repo</a></span></div>
         </article>
       </div><button class="arrow side right" id="proj-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <button class="btn ghost all-proj" type="button" id="all-proj" aria-expanded="false">Show all projects</button>
     </div>
   </section>
 
@@ -1522,9 +1555,28 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
     }
   }
 
-  var SCENES = { cnn: cnn, chart: chart, attn: attn };
+
+  // ---- clam: the personal usage bar fills, the chat moves to the work account ----
+  function acct(g, t) {
+    var ox = 70, w = 360, h = 30, ys = [120, 250];
+    var c = reduce.matches ? 0.7 : (t % 7) / 7;
+    var fill = [0.3 + Math.min(c / 0.55, 1) * 0.62, 0.22 + Math.max(0, (c - 0.75) / 0.25) * 0.2];
+    var k = c < 0.55 ? 0 : Math.min((c - 0.55) / 0.2, 1); k = k * k * (3 - 2 * k);
+    for (var i = 0; i < 2; i++) {
+      var y = ys[i];
+      g.globalAlpha = 0.55; g.fillStyle = C.muted; g.fillRect(ox, y - 26, i ? 54 : 78, 8);
+      g.globalAlpha = 0.6; g.strokeStyle = C.line; g.lineWidth = 1.5; g.strokeRect(ox + 0.5, y + 0.5, w - 1, h - 1);
+      g.globalAlpha = 0.2 + fill[i] * 0.6; g.fillStyle = C.pos; g.fillRect(ox + 3, y + 3, (w - 6) * fill[i], h - 6);
+    }
+    var cx = ox + w + 52, cy = ys[0] + h / 2 + k * (ys[1] - ys[0]);
+    g.globalAlpha = 0.35; g.strokeStyle = C.line; g.lineWidth = 2; g.setLineDash([5, 6]);
+    g.beginPath(); g.moveTo(cx, ys[0] + h / 2); g.lineTo(cx, ys[1] + h / 2); g.stroke(); g.setLineDash([]);
+    g.globalAlpha = 0.85; g.fillStyle = C.hi; g.beginPath(); g.arc(cx, cy, 13, 0, Math.PI * 2); g.fill();
+  }
+
+  var SCENES = { cnn: cnn, chart: chart, attn: attn, acct: acct };
   // the part of each scene's 560x440 box that has content, so the tile is filled
-  var BOX = { cnn: [18, 60, 534, 384], chart: [14, 72, 546, 386], attn: [150, 50, 560, 372] };
+  var BOX = { cnn: [18, 60, 534, 384], chart: [14, 72, 546, 386], attn: [150, 50, 560, 372], acct: [50, 80, 520, 300] };
   var items = [];
   document.querySelectorAll('.proj[data-bg]').forEach(function (card) {
     var fn = SCENES[card.getAttribute('data-bg')]; if (!fn) return;
@@ -1615,6 +1667,19 @@ makeRail('prail', 'proj-prev', 'proj-next', '.proj');
     })
     .catch(function () { sum.textContent = 'GitHub activity could not load right now. The full graph is on GitHub.'; });
   window.addEventListener('resize', function () { scroller.scrollLeft = scroller.scrollWidth; });
+})();
+</script>
+<script>
+/* projects: "Show all projects" opens the cards kept back on desktop */
+(function () {
+  var sec = document.getElementById('projects'), btn = document.getElementById('all-proj'); if (!sec || !btn) return;
+  btn.addEventListener('click', function () {
+    var open = !sec.classList.contains('show-all');
+    sec.classList.toggle('show-all', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Show fewer projects' : 'Show all projects';
+    window.dispatchEvent(new Event('resize'));
+  });
 })();
 </script>
 </body>
